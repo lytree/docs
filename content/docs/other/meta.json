@@ -7,6 +7,13 @@
     "index",
     "mdx-components",
     "layout-and-syntax",
+    "---环境与工具---",
+    {
+      "tools": {
+        "title": "环境与工具",
+        "icon": "🛠️"
+      }
+    },
     "---参考资源---",
     {
       "js": {
