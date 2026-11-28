@@ -14,7 +14,7 @@ const siteConfig = {
   site: {
     url: 'https://doc.lytree.top',
     title: '杨 ◦ 柳',
-    description: '个人文档站 —— Java / dotnet / 数据库 / 中间件 等笔记。',
+    description: '个人文档站 —— Java / dotnet / 数据库 / 中间件 / TCP/IP 等笔记。',
     lang: 'zh-CN',
     // 公告栏：需要时打开即可（id 变更会让所有访客重新看到一次）
     // banner: { id: '2026-layout-parity', text: '…', link: 'https://…' },

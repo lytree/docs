@@ -1,6 +1,6 @@
 ---
 title: 介绍
-description: 个人文档站 —— Java / dotnet / 数据库 / 中间件 等笔记。
+description: 个人文档站 —— Java / dotnet / 数据库 / 中间件 / TCP/IP 等笔记。
 icon: 👋
 ---
 
@@ -17,6 +17,7 @@ icon: 👋
 | [☕ Java](/docs/java) | Java 语言、JVM、并发与常用框架。 |
 | [🗄️ 数据库](/docs/db) | MySQL / PostgreSQL 等使用笔记。 |
 | [🧩 中间件](/docs/middleware) | Redis、消息队列等中间件相关。 |
+| [🌐 TCP/IP](/docs/tcp-ip) | 《TCP/IP 网络编程》学习笔记与配套 C 示例。 |
 | [📚 其他](/docs/other) | 正则、数学、UV 等杂项。 |
 
 ## 关于本站
