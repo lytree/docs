@@ -1,6 +1,6 @@
 import { defineComponent, ref, computed } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
-import { sidebarRoot, type PageTreeNode } from '../lib/Source'
+import { firstPageUrl, sidebarRoot, type PageTreeNode } from '../lib/Source'
 import { CategorySwitcher } from './CategorySwitcher'
 import s from './Sidebar.module.scss'
 
@@ -60,6 +60,13 @@ const TreeItem = defineComponent({
       if (node.type === 'folder') {
         const open = isOpen.value
         const folderActive = isActive(node.url)
+        const folderHref = node.url ?? firstPageUrl(node)
+        const folderLabel = (
+          <>
+            {node.icon && <span class={s.icon}>{node.icon}</span>}
+            <span class={s.label}>{node.title ?? node.name}</span>
+          </>
+        )
         return (
           <div class={s.folder}>
             <div
@@ -86,14 +93,17 @@ const TreeItem = defineComponent({
                   </svg>
                 </span>
               </button>
-              <RouterLink
-                to={node.url ?? route.path}
-                class={[s.folderLabel, folderActive && s.folderLabelActive]}
-                onClick={() => emit('navigate')}
-              >
-                {node.icon && <span class={s.icon}>{node.icon}</span>}
-                <span class={s.label}>{node.title ?? node.name}</span>
-              </RouterLink>
+              {folderHref ? (
+                <RouterLink
+                  to={folderHref}
+                  class={[s.folderLabel, folderActive && s.folderLabelActive]}
+                  onClick={() => emit('navigate')}
+                >
+                  {folderLabel}
+                </RouterLink>
+              ) : (
+                <span class={s.folderLabel}>{folderLabel}</span>
+              )}
             </div>
             {open && (
               <div class={s.children}>

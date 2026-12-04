@@ -51,6 +51,18 @@ export function flattenTree(nodes: PageTreeNode[]): PageTreeNode[] {
   return out
 }
 
+/** 没有 index 的目录取其第一篇文章，避免生成空链接或当前页链接。 */
+export function firstPageUrl(node: PageTreeNode): string | undefined {
+  if (node.type === 'page') return node.url
+  if (node.type === 'folder') {
+    for (const child of node.children ?? []) {
+      const url = firstPageUrl(child)
+      if (url) return url
+    }
+  }
+  return undefined
+}
+
 /** find the sidebar root: the root-folder containing the slug (fumadocs "root folders") */
 export function sidebarRoot(slug: string, treeNodes?: PageTreeNode[]): PageTreeNode[] {
   const nodes = treeNodes ?? dataFor(localeOfSlug(slug)).tree

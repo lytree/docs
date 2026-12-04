@@ -4,6 +4,7 @@
   "icon": "🟣",
   "root": true,
   "pages": [
-    "..."
+    "index",
+    "linq2db-custom-provider"
   ]
 }

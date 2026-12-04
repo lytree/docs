@@ -6,8 +6,8 @@ import {
   pageBySlug,
   site,
   getPageTreePeers,
+  firstPageUrl,
   type PageData,
-  type PageTreeNode,
 } from '../lib/Source'
 import { applyHead } from '../lib/Seo'
 import { Slot } from '../lib/Slots'
@@ -79,9 +79,13 @@ export const DocPage = defineComponent({
     })
 
     /** docs category — siblings of the current page (used on index pages) */
-    const peers = computed<PageTreeNode[]>(() => {
+    const peers = computed(() => {
       if (!page.value || page.value.api) return []
-      return getPageTreePeers(page.value.slug)
+      return getPageTreePeers(page.value.slug).flatMap((peer) => {
+        if (peer.type === 'separator') return []
+        const href = peer.url ?? firstPageUrl(peer)
+        return href ? [{ peer, href }] : []
+      })
     })
 
     const load = async () => {
@@ -283,8 +287,8 @@ export const DocPage = defineComponent({
             {/* DocsCategory — list siblings on index pages */}
             {peers.value.length > 0 && (
               <div class={s.docCategory}>
-                {peers.value.map((peer) => (
-                  <RouterLink key={peer.url ?? peer.name} to={peer.url ?? '#'} class={s.docCategoryCard}>
+                {peers.value.map(({ peer, href }) => (
+                  <RouterLink key={peer.url ?? peer.name} to={href} class={s.docCategoryCard}>
                     {peer.icon && <span class={s.docCategoryIcon}>{peer.icon}</span>}
                     <span class={s.docCategoryBody}>
                       <span class={s.docCategoryTitle}>{peer.title ?? peer.name}</span>

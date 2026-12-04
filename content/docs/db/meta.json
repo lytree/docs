@@ -4,6 +4,8 @@
   "icon": "🗄️",
   "root": true,
   "pages": [
-    "..."
+    "index",
+    "mysql",
+    "pgsql"
   ]
 }

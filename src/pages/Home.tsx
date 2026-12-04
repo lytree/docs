@@ -34,7 +34,8 @@ function peekChildren(folder: PageTreeNode, limit = 4): PageTreeNode[] {
     for (const node of list) {
       if (out.length >= limit) return
       if (node.type === 'separator') continue
-      if (node.url) out.push(node)
+      // 分类首页已经由整张卡片承载，不在“速览”里重复出现
+      if (node.url && node.url !== folder.url) out.push(node)
       else if (node.type === 'folder') walk(node.children ?? [])
     }
   }

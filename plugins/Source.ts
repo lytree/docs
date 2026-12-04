@@ -559,10 +559,23 @@ function buildFolderChildren(ctx: ScanContext, dir: string, locale: string): Pag
     }
   }
 
+  const containsPage = (nodes: PageTreeNode[]): boolean =>
+    nodes.some(
+      (node) =>
+        node.type === 'page' ||
+        (node.type === 'folder' && containsPage(node.children ?? [])),
+    )
+
   /** build an ordered node list, optionally following an explicit entries list */
   function buildList(entries: MetaEntry[] | null): PageTreeNode[] {
     const ordered: PageTreeNode[] = []
     const listed = new Set<string>()
+
+    const pushFolder = (absFolder: string, override?: MetaOverride) => {
+      const node = folderNode(absFolder, override)
+      // assets/snippets 等只存放资源的目录不应作为空文档分组出现在侧栏。
+      if (node.url || containsPage(node.children ?? [])) ordered.push(node)
+    }
 
     const findFile = (name: string): string | undefined =>
       files.find((f) => path.basename(f).replace(/\.(md|mdx)$/i, '') === name)
@@ -608,7 +621,7 @@ function buildFolderChildren(ctx: ScanContext, dir: string, locale: string): Pag
           ordered.push(pageNode(absFile, override))
         } else if (absFolder) {
           listed.add(name)
-          ordered.push(folderNode(absFolder, override))
+          pushFolder(absFolder, override)
         }
       }
       // "..." -> everything not explicitly listed
@@ -618,14 +631,14 @@ function buildFolderChildren(ctx: ScanContext, dir: string, locale: string): Pag
       }
       for (const d of folders) {
         const name = path.basename(d)
-        if (!listed.has(name)) ordered.push(folderNode(d))
+        if (!listed.has(name)) pushFolder(d)
       }
       return ordered
     }
 
     // no explicit list: natural order
     for (const f of files) ordered.push(pageNode(f))
-    for (const d of folders) ordered.push(folderNode(d))
+    for (const d of folders) pushFolder(d)
     return ordered
   }
 
